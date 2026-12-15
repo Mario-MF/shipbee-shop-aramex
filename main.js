@@ -212,3 +212,10 @@
   const r = document.querySelector('.route'); if (!r) return;
   new IntersectionObserver((es) => es.forEach((e) => r.classList.toggle('is-in', e.isIntersecting)), { threshold: .25 }).observe(r);
 })();
+
+// Logos go back to the top of the page (and close the booking form if it is open)
+document.querySelectorAll('[data-home]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
+  if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+}));

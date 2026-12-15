@@ -5,43 +5,26 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // ---------- Sample data ----------
+  // ShipBee delivers within Qatar only
   const C = {
     QA: { name: 'Qatar', flag: '🇶🇦', code: '+974', phone: 8, cur: 'QAR', dec: 0, fee: 25, pkg: 5, heavy: 15, off: [5],
-      center: [25.2854, 51.531], cities: ['Doha', 'Lusail', 'Al Rayyan', 'Al Wakrah', 'Umm Salal', 'Al Khor'],
-      wh: [{ id: 'qa-doha', name: 'Aramex Doha Hub', city: 'Doha', loc: 'Industrial Area, Street 24', hours: 'Sat–Thu · 8:00–20:00' },
-           { id: 'qa-lusail', name: 'Aramex Lusail Station', city: 'Lusail', loc: 'Lusail Marina District', hours: 'Sat–Thu · 9:00–21:00' },
-           { id: 'qa-wakrah', name: 'Aramex Al Wakrah Point', city: 'Al Wakrah', loc: 'Al Wakrah Main Road', hours: 'Sat–Thu · 9:00–18:00' }],
-      addr: { city: 'City', area: 'Zone number', areaPh: 'e.g. 66', street: 'Street number', streetPh: 'e.g. 850', bldg: 'Building number', bldgPh: 'e.g. 12',
+      center: [25.2854, 51.531], cities: ['Doha', 'Al Rayyan', 'Al Wakrah', 'Al Daayen', 'Umm Salal', 'Al Khor', 'Al Shamal', 'Al Shahaniya'],
+      munis: ['Doha', 'Al Rayyan', 'Al Wakrah', 'Al Daayen', 'Umm Salal', 'Al Khor', 'Al Shamal', 'Al Shahaniya'],
+      wh: [{ id: 'qa-doha', name: 'Aramex Doha Hub', muni: 'Doha', city: 'Doha', loc: 'Industrial Area, Street 24', hours: 'Sat–Thu · 8:00–20:00' },
+           { id: 'qa-lusail', name: 'Aramex Lusail Station', muni: 'Al Daayen', city: 'Lusail', loc: 'Lusail Marina District', hours: 'Sat–Thu · 9:00–21:00' },
+           { id: 'qa-wakrah', name: 'Aramex Al Wakrah Point', muni: 'Al Wakrah', city: 'Al Wakrah', loc: 'Al Wakrah Main Road', hours: 'Sat–Thu · 9:00–18:00' },
+           { id: 'qa-rayyan', name: 'Aramex Al Rayyan Station', muni: 'Al Rayyan', city: 'Al Rayyan', loc: 'Al Rayyan Road, Muaither', hours: 'Sat–Thu · 9:00–20:00' }],
+      sp: [{ id: 'qa-sp-sadd', name: 'Aramex Service Point Al Sadd', muni: 'Doha', city: 'Doha', loc: 'Al Sadd Street, near Royal Plaza', hours: 'Sat–Thu · 9:00–21:00' },
+           { id: 'qa-sp-pearl', name: 'Aramex Service Point The Pearl', muni: 'Doha', city: 'Doha', loc: 'Porto Arabia, Tower 12', hours: 'Sat–Thu · 10:00–22:00' },
+           { id: 'qa-sp-gharrafa', name: 'Aramex Service Point Al Gharrafa', muni: 'Al Rayyan', city: 'Al Rayyan', loc: 'Al Gharrafa Street', hours: 'Sat–Thu · 9:00–21:00' },
+           { id: 'qa-sp-wukair', name: 'Aramex Service Point Al Wukair', muni: 'Al Wakrah', city: 'Al Wukair', loc: 'Al Wukair Main Street', hours: 'Sat–Thu · 9:00–21:00' },
+           { id: 'qa-sp-lusail', name: 'Aramex Service Point Lusail Boulevard', muni: 'Al Daayen', city: 'Lusail', loc: 'Lusail Boulevard, Building 18', hours: 'Daily · 10:00–22:00' },
+           { id: 'qa-sp-umsalal', name: 'Aramex Service Point Umm Salal', muni: 'Umm Salal', city: 'Umm Salal Mohammed', loc: 'Umm Salal Main Road', hours: 'Sat–Thu · 9:00–21:00' },
+           { id: 'qa-sp-khor', name: 'Aramex Service Point Al Khor', muni: 'Al Khor', city: 'Al Khor', loc: 'Al Khor Coastal Road', hours: 'Sat–Thu · 9:00–21:00' },
+           { id: 'qa-sp-shamal', name: 'Aramex Service Point Madinat Al Shamal', muni: 'Al Shamal', city: 'Madinat Al Shamal', loc: 'Al Shamal Road', hours: 'Sat–Thu · 9:00–18:00' },
+           { id: 'qa-sp-shahaniya', name: 'Aramex Service Point Al Shahaniya', muni: 'Al Shahaniya', city: 'Al Shahaniya', loc: 'Dukhan Road', hours: 'Sat–Thu · 9:00–18:00' }],
+      addr: { city: 'Municipality', area: 'Zone number', areaPh: 'e.g. 66', street: 'Street number', streetPh: 'e.g. 850', bldg: 'Building number', bldgPh: 'e.g. 12',
         extras: [], note: 'Use the numbers on your blue Qatar address plate.' } },
-    AE: { name: 'United Arab Emirates', flag: '🇦🇪', code: '+971', phone: 9, cur: 'AED', dec: 0, fee: 25, pkg: 5, heavy: 15, off: [0],
-      center: [25.2048, 55.2708], cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Al Ain'],
-      wh: [{ id: 'ae-dxb', name: 'Aramex Dubai Hub', city: 'Dubai', loc: 'Al Quoz Industrial Area 3', hours: 'Mon–Sat · 8:00–21:00' },
-           { id: 'ae-auh', name: 'Aramex Abu Dhabi Station', city: 'Abu Dhabi', loc: 'Mussafah M-10', hours: 'Mon–Sat · 8:00–20:00' },
-           { id: 'ae-shj', name: 'Aramex Sharjah Point', city: 'Sharjah', loc: 'Industrial Area 6', hours: 'Mon–Sat · 9:00–19:00' }],
-      addr: { city: 'Emirate', area: 'Area / Community', areaPh: 'e.g. Dubai Marina', street: 'Street name', streetPh: 'e.g. Al Marsa Street', bldg: 'Building / Villa', bldgPh: 'e.g. Marina Heights, Villa 14',
-        extras: [{ id: 'makani', label: 'Makani number', ph: '10-digit code', opt: true }], note: 'Add your Makani number if you have one; it pinpoints your entrance.' } },
-    SA: { name: 'Saudi Arabia', flag: '🇸🇦', code: '+966', phone: 9, cur: 'SAR', dec: 0, fee: 25, pkg: 5, heavy: 15, off: [5],
-      center: [24.7136, 46.6753], cities: ['Riyadh', 'Jeddah', 'Dammam', 'Khobar', 'Makkah', 'Madinah'],
-      wh: [{ id: 'sa-ruh', name: 'Aramex Riyadh Hub', city: 'Riyadh', loc: 'Al Sulay Industrial District', hours: 'Sat–Thu · 8:00–22:00' },
-           { id: 'sa-jed', name: 'Aramex Jeddah Station', city: 'Jeddah', loc: 'Al Khumrah', hours: 'Sat–Thu · 8:00–22:00' },
-           { id: 'sa-dmm', name: 'Aramex Dammam Point', city: 'Dammam', loc: '2nd Industrial City', hours: 'Sat–Thu · 9:00–21:00' }],
-      addr: { city: 'City', area: 'District', areaPh: 'e.g. Al Olaya', street: 'Street name', streetPh: 'e.g. King Fahd Road', bldg: 'Building number', bldgPh: '4 digits',
-        extras: [{ id: 'nashort', label: 'National Address short code', ph: 'e.g. RRRD2929', opt: true }], note: 'Your National Address short code helps us find you faster.' } },
-    KW: { name: 'Kuwait', flag: '🇰🇼', code: '+965', phone: 8, cur: 'KWD', dec: 3, fee: 2.5, pkg: 0.5, heavy: 1.5, off: [5],
-      center: [29.3759, 47.9774], cities: ['Kuwait City', 'Hawalli', 'Farwaniya', 'Ahmadi', 'Jahra', 'Mubarak Al-Kabeer'],
-      wh: [{ id: 'kw-rai', name: 'Aramex Kuwait Hub', city: 'Kuwait City', loc: 'Al Rai Industrial Area', hours: 'Sat–Thu · 8:00–21:00' }],
-      addr: { city: 'Governorate', area: 'Area', areaPh: 'e.g. Salmiya', street: 'Street', streetPh: 'e.g. Street 12', bldg: 'House / Building', bldgPh: 'e.g. 7',
-        extras: [{ id: 'block', label: 'Block', ph: 'e.g. 4' }, { id: 'avenue', label: 'Avenue (Jadda)', ph: 'e.g. 2', opt: true }], note: 'Kuwaiti addresses need the block number.' } },
-    BH: { name: 'Bahrain', flag: '🇧🇭', code: '+973', phone: 8, cur: 'BHD', dec: 3, fee: 2.5, pkg: 0.5, heavy: 1.5, off: [5],
-      center: [26.2235, 50.5876], cities: ['Manama', 'Muharraq', 'Riffa', 'Isa Town', 'Hamad Town', 'Sitra'],
-      wh: [{ id: 'bh-sitra', name: 'Aramex Bahrain Hub', city: 'Sitra', loc: 'Sitra Industrial Area', hours: 'Sat–Thu · 8:00–19:00' }],
-      addr: { city: 'City', area: 'Area', areaPh: 'e.g. Seef', street: 'Road number', streetPh: 'e.g. 2825', bldg: 'Building / House', bldgPh: 'e.g. 1104',
-        extras: [{ id: 'block', label: 'Block', ph: 'e.g. 428' }], note: 'Bahraini addresses use block and road numbers.' } },
-    OM: { name: 'Oman', flag: '🇴🇲', code: '+968', phone: 8, cur: 'OMR', dec: 3, fee: 2.5, pkg: 0.5, heavy: 1.5, off: [5],
-      center: [23.588, 58.3829], cities: ['Muscat', 'Seeb', 'Bawshar', 'Muttrah', 'Sohar', 'Salalah'],
-      wh: [{ id: 'om-mct', name: 'Aramex Muscat Hub', city: 'Muscat', loc: 'Ghala Industrial Area', hours: 'Sun–Thu · 8:00–18:00' }],
-      addr: { city: 'Governorate / City', area: 'Wilayat / Area', areaPh: 'e.g. Al Khuwair', street: 'Way number', streetPh: 'e.g. 3018', bldg: 'House / Building', bldgPh: 'e.g. 1290',
-        extras: [], note: 'Omani addresses use way and house numbers.' } },
   };
   // Any time within ShipBee delivery hours, every 15 minutes
   const TIMES = []; for (let m = 8 * 60; m <= 22 * 60; m += 15) TIMES.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
@@ -52,19 +35,20 @@
   const NID = { QA: ['Qatar ID (QID)', 11], AE: ['Emirates ID', 15], SA: ['National ID / Iqama number', 10], KW: ['Civil ID', 12], BH: ['CPR number', 9], OM: ['Civil ID / Resident card number', 8] };
   // ---------- Arabic display helpers ----------
   const isAr = () => document.documentElement.lang === 'ar';
-  const AR_N = {"Qatar": "قطر", "United Arab Emirates": "الإمارات العربية المتحدة", "Saudi Arabia": "السعودية", "Kuwait": "الكويت", "Bahrain": "البحرين", "Oman": "عُمان", "Aramex Doha Hub": "مركز أرامكس الدوحة", "Aramex Lusail Station": "محطة أرامكس لوسيل", "Aramex Al Wakrah Point": "نقطة أرامكس الوكرة", "Aramex Dubai Hub": "مركز أرامكس دبي", "Aramex Abu Dhabi Station": "محطة أرامكس أبوظبي", "Aramex Sharjah Point": "نقطة أرامكس الشارقة", "Aramex Riyadh Hub": "مركز أرامكس الرياض", "Aramex Jeddah Station": "محطة أرامكس جدة", "Aramex Dammam Point": "نقطة أرامكس الدمام", "Aramex Kuwait Hub": "مركز أرامكس الكويت", "Aramex Bahrain Hub": "مركز أرامكس البحرين", "Aramex Muscat Hub": "مركز أرامكس مسقط", "Doha": "الدوحة", "Lusail": "لوسيل", "Al Wakrah": "الوكرة", "Al Rayyan": "الريان", "Umm Salal": "أم صلال", "Al Khor": "الخور", "Dubai": "دبي", "Abu Dhabi": "أبوظبي", "Sharjah": "الشارقة", "Ajman": "عجمان", "Ras Al Khaimah": "رأس الخيمة", "Al Ain": "العين", "Riyadh": "الرياض", "Jeddah": "جدة", "Dammam": "الدمام", "Khobar": "الخبر", "Makkah": "مكة المكرمة", "Madinah": "المدينة المنورة", "Kuwait City": "مدينة الكويت", "Hawalli": "حولي", "Farwaniya": "الفروانية", "Ahmadi": "الأحمدي", "Jahra": "الجهراء", "Mubarak Al-Kabeer": "مبارك الكبير", "Manama": "المنامة", "Muharraq": "المحرق", "Riffa": "الرفاع", "Isa Town": "مدينة عيسى", "Hamad Town": "مدينة حمد", "Sitra": "سترة", "Muscat": "مسقط", "Seeb": "السيب", "Bawshar": "بوشر", "Muttrah": "مطرح", "Sohar": "صحار", "Salalah": "صلالة", "Industrial Area, Street 24": "المنطقة الصناعية، شارع 24", "Lusail Marina District": "حي مارينا لوسيل", "Al Wakrah Main Road": "طريق الوكرة الرئيسي", "Al Quoz Industrial Area 3": "القوز الصناعية 3", "Mussafah M-10": "مصفح M-10", "Industrial Area 6": "المنطقة الصناعية 6", "Al Sulay Industrial District": "حي السلي الصناعي", "Al Khumrah": "الخمرة", "2nd Industrial City": "المدينة الصناعية الثانية", "Al Rai Industrial Area": "منطقة الري الصناعية", "Sitra Industrial Area": "منطقة سترة الصناعية", "Ghala Industrial Area": "منطقة غلا الصناعية", "Sat–Thu · 8:00–20:00": "السبت–الخميس · 8:00–20:00", "Sat–Thu · 9:00–21:00": "السبت–الخميس · 9:00–21:00", "Sat–Thu · 9:00–18:00": "السبت–الخميس · 9:00–18:00", "Mon–Sat · 8:00–21:00": "الاثنين–السبت · 8:00–21:00", "Mon–Sat · 8:00–20:00": "الاثنين–السبت · 8:00–20:00", "Mon–Sat · 9:00–19:00": "الاثنين–السبت · 9:00–19:00", "Sat–Thu · 8:00–22:00": "السبت–الخميس · 8:00–22:00", "Sat–Thu · 8:00–19:00": "السبت–الخميس · 8:00–19:00", "Sun–Thu · 8:00–18:00": "الأحد–الخميس · 8:00–18:00"};
+  const AR_N = {"Al Daayen":"الضعاين", "Al Shamal":"الشمال", "Al Shahaniya":"الشحانية", "Al Khor":"الخور", "Umm Salal":"أم صلال", "Al Rayyan":"الريان", "Al Wakrah":"الوكرة", "Doha":"الدوحة", "Qatar":"قطر", "Lusail":"لوسيل", "Aramex Al Rayyan Station":"محطة أرامكس الريان", "Al Rayyan Road, Muaither":"طريق الريان، معيذر", "Aramex Service Point Al Wukair":"نقطة خدمة أرامكس الوكير", "Al Wukair":"الوكير", "Al Wukair Main Street":"شارع الوكير الرئيسي", "Aramex Service Point Lusail Boulevard":"نقطة خدمة أرامكس بوليفارد لوسيل", "Lusail Boulevard, Building 18":"بوليفارد لوسيل، المبنى 18", "Aramex Service Point Umm Salal":"نقطة خدمة أرامكس أم صلال", "Umm Salal Mohammed":"أم صلال محمد", "Umm Salal Main Road":"طريق أم صلال الرئيسي", "Aramex Service Point Al Khor":"نقطة خدمة أرامكس الخور", "Al Khor Coastal Road":"طريق الخور الساحلي", "Aramex Service Point Madinat Al Shamal":"نقطة خدمة أرامكس مدينة الشمال", "Madinat Al Shamal":"مدينة الشمال", "Al Shamal Road":"طريق الشمال", "Aramex Service Point Al Shahaniya":"نقطة خدمة أرامكس الشحانية", "Dukhan Road":"طريق دخان", "Sat–Thu · 9:00–20:00":"السبت–الخميس · 9:00–20:00","Aramex Service Point Al Sadd":"نقطة خدمة أرامكس السد", "Aramex Service Point The Pearl":"نقطة خدمة أرامكس اللؤلؤة", "Aramex Service Point Al Gharrafa":"نقطة خدمة أرامكس الغرافة", "Aramex Service Point Dubai Marina":"نقطة خدمة أرامكس دبي مارينا", "Aramex Service Point Deira":"نقطة خدمة أرامكس ديرة", "Aramex Service Point Al Wahda":"نقطة خدمة أرامكس الوحدة", "Aramex Service Point Olaya":"نقطة خدمة أرامكس العليا", "Aramex Service Point Al Rawdah":"نقطة خدمة أرامكس الروضة", "Aramex Service Point Salmiya":"نقطة خدمة أرامكس السالمية", "Aramex Service Point Seef":"نقطة خدمة أرامكس السيف", "Aramex Service Point Al Khuwair":"نقطة خدمة أرامكس الخوير", "Al Sadd Street, near Royal Plaza":"شارع السد، بالقرب من رويال بلازا", "Porto Arabia, Tower 12":"بورتو أرابيا، البرج 12", "Al Gharrafa Street":"شارع الغرافة", "Marina Walk, Building 4":"ممشى المارينا، المبنى 4", "Al Rigga Road":"شارع الرقة", "Hazza Bin Zayed Street":"شارع هزاع بن زايد", "Olaya Street":"شارع العليا", "Prince Sultan Road":"طريق الأمير سلطان", "Salem Al Mubarak Street":"شارع سالم المبارك", "Seef District, Road 2825":"منطقة السيف، طريق 2825", "18th November Street":"شارع 18 نوفمبر", "Daily · 9:00–22:00":"يومياً · 9:00–22:00", "Daily · 10:00–22:00":"يومياً · 10:00–22:00", "Sat–Thu · 10:00–22:00":"السبت–الخميس · 10:00–22:00", "Sat–Thu · 9:00–23:00":"السبت–الخميس · 9:00–23:00", "Sun–Thu · 9:00–21:00":"الأحد–الخميس · 9:00–21:00", "Sat–Thu · 9:00–21:00":"السبت–الخميس · 9:00–21:00", "Manama":"المنامة", "Hawalli":"حولي", "Al Rayyan":"الريان","Qatar": "قطر", "United Arab Emirates": "الإمارات العربية المتحدة", "Saudi Arabia": "السعودية", "Kuwait": "الكويت", "Bahrain": "البحرين", "Oman": "عُمان", "Aramex Doha Hub": "مركز أرامكس الدوحة", "Aramex Lusail Station": "محطة أرامكس لوسيل", "Aramex Al Wakrah Point": "نقطة أرامكس الوكرة", "Aramex Dubai Hub": "مركز أرامكس دبي", "Aramex Abu Dhabi Station": "محطة أرامكس أبوظبي", "Aramex Sharjah Point": "نقطة أرامكس الشارقة", "Aramex Riyadh Hub": "مركز أرامكس الرياض", "Aramex Jeddah Station": "محطة أرامكس جدة", "Aramex Dammam Point": "نقطة أرامكس الدمام", "Aramex Kuwait Hub": "مركز أرامكس الكويت", "Aramex Bahrain Hub": "مركز أرامكس البحرين", "Aramex Muscat Hub": "مركز أرامكس مسقط", "Doha": "الدوحة", "Lusail": "لوسيل", "Al Wakrah": "الوكرة", "Al Rayyan": "الريان", "Umm Salal": "أم صلال", "Al Khor": "الخور", "Dubai": "دبي", "Abu Dhabi": "أبوظبي", "Sharjah": "الشارقة", "Ajman": "عجمان", "Ras Al Khaimah": "رأس الخيمة", "Al Ain": "العين", "Riyadh": "الرياض", "Jeddah": "جدة", "Dammam": "الدمام", "Khobar": "الخبر", "Makkah": "مكة المكرمة", "Madinah": "المدينة المنورة", "Kuwait City": "مدينة الكويت", "Hawalli": "حولي", "Farwaniya": "الفروانية", "Ahmadi": "الأحمدي", "Jahra": "الجهراء", "Mubarak Al-Kabeer": "مبارك الكبير", "Manama": "المنامة", "Muharraq": "المحرق", "Riffa": "الرفاع", "Isa Town": "مدينة عيسى", "Hamad Town": "مدينة حمد", "Sitra": "سترة", "Muscat": "مسقط", "Seeb": "السيب", "Bawshar": "بوشر", "Muttrah": "مطرح", "Sohar": "صحار", "Salalah": "صلالة", "Industrial Area, Street 24": "المنطقة الصناعية، شارع 24", "Lusail Marina District": "حي مارينا لوسيل", "Al Wakrah Main Road": "طريق الوكرة الرئيسي", "Al Quoz Industrial Area 3": "القوز الصناعية 3", "Mussafah M-10": "مصفح M-10", "Industrial Area 6": "المنطقة الصناعية 6", "Al Sulay Industrial District": "حي السلي الصناعي", "Al Khumrah": "الخمرة", "2nd Industrial City": "المدينة الصناعية الثانية", "Al Rai Industrial Area": "منطقة الري الصناعية", "Sitra Industrial Area": "منطقة سترة الصناعية", "Ghala Industrial Area": "منطقة غلا الصناعية", "Sat–Thu · 8:00–20:00": "السبت–الخميس · 8:00–20:00", "Sat–Thu · 9:00–21:00": "السبت–الخميس · 9:00–21:00", "Sat–Thu · 9:00–18:00": "السبت–الخميس · 9:00–18:00", "Mon–Sat · 8:00–21:00": "الاثنين–السبت · 8:00–21:00", "Mon–Sat · 8:00–20:00": "الاثنين–السبت · 8:00–20:00", "Mon–Sat · 9:00–19:00": "الاثنين–السبت · 9:00–19:00", "Sat–Thu · 8:00–22:00": "السبت–الخميس · 8:00–22:00", "Sat–Thu · 8:00–19:00": "السبت–الخميس · 8:00–19:00", "Sun–Thu · 8:00–18:00": "الأحد–الخميس · 8:00–18:00"};
   const tr = (s) => (isAr() && AR_N[s]) || s;
   const L = (en, ar) => (isAr() ? ar : en);
   const LOC = () => (isAr() ? 'ar-u-nu-latn' : 'en-GB');
   // ---------- State ----------
-  const S = { dest: '', wh: '', del: '', date: '', time: '', id: '', idStatus: null, eta: null, pkgs: 1, loc: '', pin: null, step: 1, extras: {} };
+  const S = { dest: 'QA', wh: '', del: 'QA', muni: '', delMuni: '', date: '', time: '', id: '', idStatus: null, eta: null, pkgs: 1, loc: '', pin: null, step: 1, extras: {} };
 
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const dateLong = (s) => fromIso(s).toLocaleDateString(LOC(), { weekday: 'long', day: 'numeric', month: 'long' });
   const dateShort = (s) => fromIso(s).toLocaleDateString(LOC(), { weekday: 'short', day: 'numeric', month: 'short' });
-  const findWh = () => (C[S.dest]?.wh || []).find((w) => w.id === S.wh);
+  const allPts = (c) => (c ? [...c.wh, ...(c.sp || [])] : []);
+  const findWh = () => allPts(C[S.dest]).find((w) => w.id === S.wh);
   const money = (n, cc) => { const c = C[cc]; return `${c.cur} ${n.toFixed(c.dec === 3 ? 3 : 0)}`; };
   const cross = () => S.dest && S.del && S.dest !== S.del;
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -86,12 +70,18 @@
 
   // ---------- Select helpers ----------
   const fill = (sel, items, ph, val) => {
-    const at = (o) => `${o.sub ? ` data-sub="${o.sub}"` : ''}${o.code ? ` data-code="${o.code}"` : ''}`;
+    const at = (o) => `${o.sub ? ` data-sub="${o.sub}"` : ''}${o.code ? ` data-code="${o.code}"` : ''}${o.kind ? ` data-kind="${o.kind}"` : ''}${o.grp ? ` data-grp="${o.grp}"` : ''}`;
     sel.innerHTML = `<option value="">${ph}</option>` + items.map((o) => `<option value="${o.v}"${o.dis ? ' disabled' : ''}${at(o)}>${o.t}</option>`).join('');
     sel.value = items.some((o) => o.v === val && !o.dis) ? val : '';
   };
-  const countryItems = () => Object.entries(C).map(([k, c]) => ({ v: k, t: tr(c.name), code: k, sub: L(`${c.code} · ${c.wh.length} warehouse${c.wh.length > 1 ? 's' : ''}`, `${c.code} · ${c.wh.length} ${c.wh.length > 1 ? 'مستودعات' : 'مستودع'}`) }));
-  const whItems = () => (C[S.dest]?.wh || []).map((w) => ({ v: w.id, t: tr(w.name), sub: `${tr(w.loc)}, ${tr(w.city)} · ${tr(w.hours)}` }));
+  const muniItems = () => C.QA.munis.map((m) => { const n = allPts(C.QA).filter((w) => w.muni === m).length; return { v: m, t: tr(m), kind: 'muni', sub: L(`${n} pickup point${n > 1 ? 's' : ''}`, `${n} ${n > 1 ? 'نقاط استلام' : 'نقطة استلام'}`) }; });
+  const delMuniItems = () => C.QA.munis.map((m) => ({ v: m, t: tr(m), kind: 'muni' }));
+  const whItems = () => {
+    const c = C.QA; if (!S.muni) return [];
+    const it = (w, kind) => ({ v: w.id, t: tr(w.name), sub: `${tr(w.loc)}, ${tr(w.city)} · ${tr(w.hours)}`, kind, grp: kind === 'sp' ? L('Aramex service points', 'نقاط خدمة أرامكس') : L('Aramex warehouses', 'مستودعات أرامكس') });
+    const here = (w) => w.muni === S.muni;
+    return [...c.wh.filter(here).map((w) => it(w, 'wh')), ...(c.sp || []).filter(here).map((w) => it(w, 'sp'))];
+  };
 
   const bb = { dest: $('#bb-dest'), wh: $('#bb-wh'), del: $('#bb-del') };
   const f = { dest: $('#f-dest'), wh: $('#f-wh'), country: $('#f-country'), city: $('#f-city') };
@@ -103,10 +93,10 @@
     if (!S.date) S.time = '';
 
     if (bb.dest) {
-      bb.dest.value = S.dest; f.dest.value = S.dest;
-      fill(bb.wh, whItems(), S.dest ? 'Choose warehouse' : 'Pick a country first', S.wh); bb.wh.disabled = !S.dest;
-      fill(f.wh, whItems(), S.dest ? 'Choose warehouse' : 'Pick a country first', S.wh); f.wh.disabled = !S.dest;
-      bb.del.value = S.del; f.country.value = S.del;
+      bb.dest.value = S.muni; f.dest.value = S.muni;
+      fill(bb.wh, whItems(), S.muni ? 'Choose warehouse or service point' : 'Pick a municipality first', S.wh); bb.wh.disabled = !S.muni;
+      fill(f.wh, whItems(), S.muni ? 'Choose warehouse or service point' : 'Pick a municipality first', S.wh); f.wh.disabled = !S.muni;
+      bb.del.value = S.delMuni; if (S.delMuni && f.city.value !== S.delMuni) f.city.value = S.delMuni;
       renderWhen();
     }
     Object.values(bb).forEach((el) => { if (el.value) clearErr(el); });
@@ -122,13 +112,13 @@
       card.hidden = false;
       card.innerHTML = locked
         ? `<div class="whinfo${S.whOpen ? ' is-open' : ''}"><button type="button" class="whinfo__top" id="f-whtoggle" aria-expanded="${!!S.whOpen}" aria-controls="f-whmore">`
-          + `<img class="whinfo__flag" src="assets/flags/${S.dest.toLowerCase()}.svg" alt="" width="27" height="18"><span class="whinfo__main"><small>${tr(C[S.dest].name)}</small><b>${tr(w.name)}</b></span>`
+          + `<img class="whinfo__flag" src="assets/flags/qa.svg" alt="" width="27" height="18"><span class="whinfo__main"><small>${tr(w.muni)}, ${tr(C.QA.name)}</small><b>${tr(w.name)}</b></span>`
           + `<span class="whinfo__more">${S.whOpen ? L('Hide info', 'إخفاء التفاصيل') : L('Show info', 'عرض التفاصيل')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>`
           + `<div class="whinfo__body" id="f-whmore"><div class="whinfo__in">`
           + `<div class="whinfo__line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><div><small>${L('Address', 'العنوان')}</small><span>${tr(w.loc)}, ${tr(w.city)}, ${tr(C[S.dest].name)}</span></div></div>`
           + `<div class="whinfo__line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><small>${L('Opening hours', 'ساعات العمل')}</small><span>${tr(w.hours)}</span></div></div>`
-          + `<div class="whinfo__line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><div><small>${L('What happens next', 'ماذا يحدث بعد ذلك')}</small><span>${L('ShipBee collects your shipment from this warehouse and brings it to your door.', 'يستلم شيب بي شحنتك من هذا المستودع ويوصلها إلى بابك.')}</span></div></div>`
-          + `<button type="button" class="whinfo__edit" id="f-whedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>${L('Change warehouse', 'تغيير المستودع')}</button>`
+          + `<div class="whinfo__line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><div><small>${L('What happens next', 'ماذا يحدث بعد ذلك')}</small><span>${L('ShipBee collects your shipment from this pickup point and brings it to your door.', 'يستلم شيب بي شحنتك من نقطة الاستلام هذه ويوصلها إلى بابك.')}</span></div></div>`
+          + `<button type="button" class="whinfo__edit" id="f-whedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>${L('Change pickup point', 'تغيير نقطة الاستلام')}</button>`
           + `</div></div></div>`
         : `<b>${tr(w.name)}</b><span>${tr(w.loc)}, ${tr(w.city)}, ${tr(C[S.dest].name)}</span><span class="whcard__h">${tr(w.hours)}</span>`;
       const ed = card.querySelector('#f-whedit');
@@ -151,11 +141,11 @@
     const nid = NID[cc] || ['National ID', 0];
     $('#f-nid-lb').textContent = nid[0];
     $('#f-nid').placeholder = nid[1] ? `${nid[1]}-digit number` : 'ID number';
-    $('#f-nid-hint').textContent = nid[1] ? `Needed to release your shipment from the Aramex warehouse.` : '';
+    $('#f-nid-hint').textContent = nid[1] ? `Needed to release your shipment from Aramex.` : '';
     $('#f-phone').placeholder = c ? '0'.repeat(c.phone).replace(/0/g, '5').replace(/(\d{4})(?=\d)/, '$1 ') : '';
     if (addrFor === cc) return; addrFor = cc;
     const city = $('#f-city').value;
-    fill(f.city, (c?.cities || []).map((x) => ({ v: x, t: tr(x) })), c ? `Select ${c.addr.city.toLowerCase()}` : 'Select a country first', city);
+    fill(f.city, (c?.cities || []).map((x) => ({ v: x, t: tr(x) })), L('Select municipality', 'اختر البلدية'), S.delMuni || city);
     f.city.disabled = !c;
     const a = c?.addr || C.QA.addr;
     const set = (id, lb, ph) => { const el = $(id); el.closest('.fld').querySelector('.fld__lb').childNodes[0].nodeValue = lb; el.placeholder = ph; };
@@ -175,7 +165,7 @@
     box.innerHTML = ds.length ? ds.map((d) => {
       const on = d.iso === S.date;
       return `<button type="button" role="radio" aria-checked="${on}" class="date${on ? ' is-on' : ''}" data-date="${d.iso}"${d.off ? ' disabled aria-disabled="true"' : ''}><small>${d.d.toLocaleDateString(LOC(), { weekday: 'short' })}</small><b>${d.d.getDate()}</b><small>${d.off ? 'No delivery' : d.d.toLocaleDateString(LOC(), { month: 'short' })}</small></button>`;
-    }).join('') : '<p class="empty">Choose your Aramex warehouse country first.</p>';
+    }).join('') : '<p class="empty">Choose your Aramex pickup point first.</p>';
     $('#f-times').innerHTML = S.date ? TIMES.map((t) => `<button type="button" role="radio" aria-checked="${t === S.time}" class="tchip${t === S.time ? ' is-on' : ''}" data-time="${t}">${t12(t)}</button>`).join('')
       : '<p class="empty">Pick a date first, then choose any time that suits you.</p>';
     const c = C[S.del || S.dest];
@@ -193,13 +183,13 @@
     const v = (id) => $(id).value.trim(); const c = C[S.del]; if (!c) return '';
     const a = c.addr;
     const ex = a.extras.filter((x) => S.extras[x.id]).map((x) => `${x.label} ${S.extras[x.id]}`);
-    return [v('#f-apt'), v('#f-bldg') && `${a.bldg} ${v('#f-bldg')}`, v('#f-street') && `${a.street} ${v('#f-street')}`, ...ex, v('#f-area') && `${a.area} ${v('#f-area')}`, $('#f-city').value, c.name].filter(Boolean).join(', ');
+    return [v('#f-apt'), v('#f-bldg') && `${a.bldg} ${v('#f-bldg')}`, v('#f-street') && `${a.street} ${v('#f-street')}`, ...ex, v('#f-area') && `${a.area} ${v('#f-area')}`, tr($('#f-city').value), tr(c.name)].filter(Boolean).join(', ');
   };
   const renderSummary = () => {
     const w = findWh();
     $('#s-from').textContent = w ? `${tr(w.name)}, ${tr(w.city)}` : 'Not selected yet';
     const addr = fullAddress();
-    $('#s-to').textContent = addr && $('#f-street').value.trim() ? addr : (S.loc ? S.loc : S.pin ? L('Current location', 'الموقع الحالي') : S.del ? L(`${tr(C[S.del].name)} · add your location`, `${tr(C[S.del].name)} · أضف موقعك`) : 'Add your location');
+    $('#s-to').textContent = addr && $('#f-street').value.trim() ? addr : (S.loc ? S.loc : S.pin ? L('Current location', 'الموقع الحالي') : S.delMuni ? L(`${tr(S.delMuni)} · add your location`, `${tr(S.delMuni)} · أضف موقعك`) : 'Add your location');
     $('#s-id').textContent = S.id ? S.id.replace(/(\d{4})(?=\d)/g, '$1 ') : '—';
     $('#s-when').textContent = S.date ? whenText() : 'Choose a date & time';
     const fe = fees();
@@ -217,9 +207,9 @@
     const w = findWh(); const fe = fees();
     const name = $('#f-name').value.trim(); const phone = `${C[S.del]?.code || ''} ${$('#f-phone').value.trim()}`;
     const rows = [
-      ['Aramex Warehouse', w ? `${tr(w.name)} — ${tr(w.loc)}, ${tr(w.city)}` : '—', 1],
+      ['Aramex Pickup Point', w ? `${tr(w.name)} — ${tr(w.loc)}, ${tr(w.city)}` : '—', 1],
       ['Shipment ID', `${S.id.replace(/(\d{4})(?=\d)/g, '$1 ')}${$('#f-ref').value.trim() ? ` · Ref ${$('#f-ref').value.trim()}` : ''}`, 1],
-      ['Destination', C[S.dest] ? tr(C[S.dest].name) : '—', 1],
+      ['Pickup municipality', S.muni ? `${tr(S.muni)}, ${tr(C.QA.name)}` : '—', 1],
       ['Recipient', `${name}<br><span>${phone} · ${$('#f-email').value.trim()}</span><br><span>${(NID[S.del] || ['ID'])[0]}: ${$('#f-nid').value.trim()}</span>`, 2],
       ['Delivery Address', `${fullAddress()}${$('#f-notes').value.trim() ? `<br><span>${$('#f-notes').value.trim()}</span>` : ''}${S.loc || S.pin ? `<br><span>📍 ${[S.loc, S.pin && `${S.pin[0].toFixed(5)}, ${S.pin[1].toFixed(5)}`].filter(Boolean).join(' · ')}</span>` : ''}`, 1],
       ['Delivery Date', S.date ? dateLong(S.date) : '—', 3],
@@ -285,30 +275,31 @@
   document.addEventListener('mousedown', (e) => { if (!whenPanel.hidden && !whenWrap.contains(e.target)) whenClose(); });
 
   // ---------- Booking bar ----------
-  fill(bb.dest, countryItems(), 'Choose country', '');
-  fill(bb.del, countryItems(), 'Choose country', '');
-  fill(f.dest, countryItems(), 'Choose country', '');
-  fill(f.country, countryItems(), 'Choose country', '');
+  fill(bb.dest, muniItems(), 'Choose municipality', '');
+  fill(bb.del, delMuniItems(), 'Choose municipality', '');
+  fill(f.dest, muniItems(), 'Choose municipality', '');
+  fill(f.country, [{ v: 'QA', t: tr('Qatar') }], 'Qatar', 'QA');
 
-  const onDest = (v) => { const prev = S.dest; S.dest = v; if (prev !== v) S.wh = (C[v]?.wh.length === 1) ? C[v].wh[0].id : '';
-    if (!S.del || S.del === prev) S.del = v; sync(); };
+  const onDest = (v) => { const prev = S.muni; S.muni = v;
+    if (prev !== v) { const pts = allPts(C.QA).filter((w) => w.muni === v); S.wh = pts.length === 1 ? pts[0].id : ''; }
+    if (!S.delMuni || S.delMuni === prev) S.delMuni = v; sync(); };
   // Guide the visitor: after each choice, open the next field automatically
   const nextUp = (fn) => setTimeout(fn, 140);
   const toSubmit = () => { const b = $('#bbar-form button[type=submit]'); b.focus(); b.classList.remove('is-ready'); void b.offsetWidth; b.classList.add('is-ready'); };
   // after the warehouse, always ask where to deliver next (even when a country is pre-filled)
   const afterBarWh = () => nextUp(() => SBSelect.open(bb.del));
-  bb.dest.addEventListener('change', () => { onDest(bb.dest.value); if (!S.dest) return; nextUp(() => (S.wh ? afterBarWh() : SBSelect.open(bb.wh))); });
-  f.dest.addEventListener('change', () => { onDest(f.dest.value); if (S.dest && !S.wh) nextUp(() => SBSelect.open(f.wh)); else if (S.wh) nextUp(() => $('#f-id').focus()); });
+  bb.dest.addEventListener('change', () => { onDest(bb.dest.value); if (!S.muni) return; nextUp(() => (S.wh ? afterBarWh() : SBSelect.open(bb.wh))); });
+  f.dest.addEventListener('change', () => { onDest(f.dest.value); if (S.muni && !S.wh) nextUp(() => SBSelect.open(f.wh)); else if (S.wh) nextUp(() => $('#f-id').focus()); });
   bb.wh.addEventListener('change', () => { S.wh = bb.wh.value; sync(); if (S.wh) afterBarWh(); });
   f.wh.addEventListener('change', () => { S.wh = f.wh.value; S.whEdit = false; sync(); if (S.wh) nextUp(() => $('#f-id').focus()); });
-  bb.del.addEventListener('change', () => { S.del = bb.del.value; sync(); if (S.del) nextUp(() => (S.date && S.time ? toSubmit() : whenOpen())); });
+  bb.del.addEventListener('change', () => { S.delMuni = bb.del.value; sync(); if (S.delMuni) nextUp(() => (S.date && S.time ? toSubmit() : whenOpen())); });
   f.country.addEventListener('change', () => { S.del = f.country.value; sync(); if (S.del) nextUp(() => SBSelect.open(f.city)); });
-  f.city.addEventListener('change', () => { renderSummary(); if (f.city.value) nextUp(() => $('#f-area').focus()); });
+  f.city.addEventListener('change', () => { S.delMuni = f.city.value; bb.del.value = S.delMuni; renderSummary(); if (f.city.value) nextUp(() => $('#f-area').focus()); });
 
   $('#bbar-form').addEventListener('submit', (e) => {
     e.preventDefault();
     let first = null;
-    [['dest', 'Select the country your shipment is in'], ['wh', 'Select your Aramex warehouse'], ['del', 'Select where we deliver']].forEach(([k, m]) => {
+    [['dest', 'Select the municipality your shipment is in'], ['wh', 'Select an Aramex warehouse or service point'], ['del', 'Select where we deliver']].forEach(([k, m]) => {
       const el = bb[k]; if (!el.value) { setErr(el, m); first = first || el; } else clearErr(el);
     });
     if (!first && (!S.date || !S.time)) { setErr(whenBtn, S.date ? 'Choose a delivery time' : 'Choose a delivery date and time'); first = whenBtn; }
@@ -324,7 +315,7 @@
     clearErr(idInput);
     if (!raw) { setErr(idInput, 'Enter your Aramex shipment ID or tracking number'); stat.hidden = true; return resolve(false); }
     if (!/^\d{10,12}$/.test(raw)) { S.idStatus = 'bad'; setErr(idInput, 'Aramex shipment IDs are 10–12 digits. Check your arrival notification.'); stat.hidden = true; sync(); return resolve(false); }
-    if (!S.wh) { setErr(idInput, 'Select your Aramex warehouse first so we can look it up'); return resolve(false); }
+    if (!S.wh) { setErr(idInput, 'Select your Aramex warehouse or service point first so we can look it up'); return resolve(false); }
     stat.hidden = false; stat.className = 'idstat is-load'; stat.innerHTML = '<span class="spin"></span>Checking with Aramex…';
     clearTimeout(checking);
     checking = setTimeout(() => {
@@ -354,7 +345,7 @@
     const need = (el, msg) => { if (!req(el, msg)) bad.push(el); };
     if (step === 1) {
       need(f.dest, 'Select the country your shipment is in');
-      need(f.wh, 'Select your Aramex warehouse');
+      need(f.wh, 'Select an Aramex warehouse or service point');
       if (S.idStatus !== 'ok' && S.idStatus !== 'transit') { const ok = await checkId(); if (!ok) bad.push(idInput); }
     }
     if (step === 2) {
@@ -470,6 +461,6 @@
   // "Add description" reveals the optional description box
   const addDesc = $('#f-adddesc');
   if (addDesc) addDesc.addEventListener('click', () => { $('#f-descfld').hidden = false; addDesc.hidden = true; addDesc.setAttribute('aria-expanded', 'true'); $('#f-desc').focus(); });
-  window.ShipBeeBooking = { open, state: S, refresh: () => { addrFor = '__'; sync(); } };
+  window.ShipBeeBooking = { open, state: S, refresh: () => { addrFor = '__'; fill(bb.dest, muniItems(), L('Choose municipality', 'اختر البلدية'), S.muni); fill(f.dest, muniItems(), L('Choose municipality', 'اختر البلدية'), S.muni); fill(bb.del, delMuniItems(), L('Choose municipality', 'اختر البلدية'), S.delMuni); sync(); } };
   sync();
 })();

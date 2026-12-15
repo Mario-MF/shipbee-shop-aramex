@@ -15,7 +15,7 @@
   <!-- NAV (frosted glass, matches the reference navbar) -->
   <header class="nav-wrap">
     <nav class="nav" aria-label="Main">
-      <a href="#top" class="nav__brand"><img src="assets/logo-dark.svg" width="118" height="28" alt="ShipBee"></a>
+      <a href="#top" class="nav__brand" data-home aria-label="ShipBee home"><img src="assets/logo-dark.svg" width="118" height="28" alt="ShipBee"></a>
       <ul class="nav__menu" id="nav-menu">
         <li><a href="#story">About</a></li>
         <li><a href="#partnership">Shop &amp; Ship</a></li>
@@ -52,8 +52,8 @@
           <span class="cobrand__partner"><img src="assets/aramex-logo.webp" alt="Aramex"></span>
         </div>
         <h1 class="hero__title">You Shop the World.<br>We'll Bring It to Your Door!</h1>
-        <p class="hero__lead">Your favorite international purchases are closer than you think! Shop from anywhere, send your packages to your Aramex Shop &amp; Ship warehouse, and let ShipBee deliver them straight to your doorstep.</p>
-        <p class="hero__note">From the Aramex warehouse to your home. We've got the last mile covered!</p>
+        <p class="hero__lead">Your favorite international purchases are closer than you think! Shop from anywhere, ship with Aramex Shop &amp; Ship, and let ShipBee collect your packages from any Aramex warehouse or service point and deliver them straight to your doorstep.</p>
+        <p class="hero__note">From any Aramex pickup point or service point to your doorstep, we've got it!</p>
 
         <div class="bbar bbar--hero" id="book" aria-labelledby="bbar-title">
       <div class="bbar__in">
@@ -63,14 +63,14 @@
           <fieldset class="bbar__group bbar__group--1">
             <legend><span class="bbar__no">1</span>Tell Us Where Your Shipment Is</legend>
             <div class="bbar__fields">
-              <label class="fld"><span class="fld__lb">Destination country</span><span class="inp inp--sel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="bb-dest" required><option value="">Choose country</option></select></span><small class="fld__err" aria-live="polite"></small></label>
-              <label class="fld"><span class="fld__lb">Aramex warehouse</span><span class="inp inp--sel"><span class="pin pin--a" aria-hidden="true">A</span><select id="bb-wh" required disabled><option value="">Pick a country first</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld"><span class="fld__lb">Municipality</span><span class="inp inp--sel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="bb-dest" required><option value="">Choose country</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld"><span class="fld__lb">Warehouse or service point</span><span class="inp inp--sel"><span class="pin pin--a" aria-hidden="true">A</span><select id="bb-wh" required disabled><option value="">Pick a country first</option></select></span><small class="fld__err" aria-live="polite"></small></label>
             </div>
           </fieldset>
           <fieldset class="bbar__group bbar__group--2">
             <legend><span class="bbar__no">2</span>Where Should We Deliver?</legend>
             <div class="bbar__fields">
-              <label class="fld"><span class="fld__lb">Delivery country</span><span class="inp inp--sel"><span class="pin pin--b" aria-hidden="true">B</span><select id="bb-del" required><option value="">Choose country</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld"><span class="fld__lb">Delivery municipality</span><span class="inp inp--sel"><span class="pin pin--b" aria-hidden="true">B</span><select id="bb-del" required><option value="">Choose municipality</option></select></span><small class="fld__err" aria-live="polite"></small></label>
               <div class="fld fld--when"><span class="fld__lb" id="bb-when-lb">Preferred delivery date &amp; time</span>
                 <div class="inp inp--sel sbs when" id="bb-when"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><button type="button" class="sbs__btn" id="bb-when-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-when-panel" aria-labelledby="bb-when-lb bb-when-btn"><span class="sbs__val"></span></button>
                   <div class="sbs__panel when__panel" id="bb-when-panel" role="dialog" aria-label="Choose delivery date and time" hidden>
@@ -117,13 +117,13 @@
     <div class="story__in">
       <p class="sec-label">Aramex × ShipBee</p>
       <h2 class="story__title" id="story-title"><span class="story__a">Aramex Gets It Here.</span> <span class="story__b">ShipBee Gets It to You.</span></h2>
-      <p class="story__text" data-reveal-words>Your international shopping experience shouldn't stop at the warehouse. Aramex Shop &amp; Ship connects you to stores around the world. ShipBee connects your warehouse shipment to your doorstep. Together, we're making the final part of your shopping journey easier, simpler, and more convenient.</p>
+      <p class="story__text" data-reveal-words>Your international shopping experience shouldn't stop at Aramex. Aramex Shop &amp; Ship connects you to stores around the world. ShipBee connects your shipment at any Aramex warehouse or service point to your doorstep. Together, we're making the final part of your shopping journey easier, simpler, and more convenient.</p>
       <button class="sb-btn" type="button" data-to-bar>Book Your Delivery</button>
     </div>
   </section>
 
   <!-- STATS (1:9595) -->
-  <div class="route" aria-label="Your parcel travels from the Aramex warehouse, into the ShipBee van, to your door">
+  <div class="route" aria-label="Your parcel travels from an Aramex warehouse or service point, into the ShipBee van, to your door">
     <div class="route__scene">
       <span class="route__road" aria-hidden="true"></span>
       <img class="route__wh" src="assets/sc-wh.webp" alt="" loading="lazy" decoding="async">
@@ -132,7 +132,7 @@
       <img class="route__pkg" src="assets/sc-pkg.webp" alt="" loading="lazy" decoding="async">
       <span class="route__done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Delivered</span>
     </div>
-    <div class="route__labels"><span>Aramex warehouse</span><span>ShipBee van</span><span>Your door</span></div>
+    <div class="route__labels"><span>Warehouse or service point</span><span>ShipBee van</span><span>Your door</span></div>
   </div>
   <section class="stats">
     <div class="stat"><img decoding="async" src="assets/st-world.svg" width="50" height="50" alt=""><div><strong data-count="150" data-suffix="+">150+</strong><span>Global Destinations</span></div></div>
@@ -148,21 +148,21 @@
         <p class="partner__label">The Partnership</p>
         <h2 class="partner__title">Two Powerful Services. One Seamless Delivery Experience.</h2>
         <p class="partner__text">Aramex Shop &amp; Ship connects you with international shopping destinations, giving you access to stores around the world.</p>
-        <p class="partner__text">ShipBee completes the journey by delivering your shipments from the Aramex warehouse directly to your home or preferred delivery address.</p>
+        <p class="partner__text">ShipBee completes the journey by delivering your shipments from Aramex warehouses and service points directly to your home or preferred delivery address.</p>
         <div class="handoff">
           <div class="handoff__side">
             <img decoding="async" class="handoff__logo" src="assets/aramex-logo.webp" alt="Aramex" height="20">
-            <b>Aramex Shop &amp; Ship</b>
-            <span>Shop internationally and receive your purchases at your warehouse.</span>
+            <a class="handoff__name" href="https://www.shopandship.com" target="_blank" rel="noopener">Aramex Shop &amp; Ship<svg class="handoff__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <span>Shop internationally and receive your purchases at an Aramex warehouse or service point.</span>
           </div>
           <div class="handoff__link" aria-hidden="true">
             <span class="handoff__line"><i class="handoff__box"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></i></span>
-            <small>Handoff at the warehouse</small>
+            <small>Handoff at Aramex</small>
           </div>
           <div class="handoff__side">
             <img decoding="async" class="handoff__logo" src="assets/logo-dark.svg" alt="ShipBee" height="20">
-            <b>ShipBee</b>
-            <span>Get your warehouse shipments delivered conveniently to your doorstep.</span>
+            <a class="handoff__name" href="https://shipbee.io" target="_blank" rel="noopener">ShipBee<svg class="handoff__ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <span>Get your Aramex shipments delivered conveniently to your doorstep.</span>
           </div>
         </div>
         <p class="partner__together">Together, we make international shopping easier.</p>
@@ -179,8 +179,8 @@
   <section class="lm" id="last-mile">
     <div class="lm__in">
       <div class="lm__copy">
-        <p class="sec-label">From Warehouse to Doorstep</p>
-        <h2 class="lm__title">Your Shopping Journey Doesn't End at the Warehouse.</h2>
+        <p class="sec-label">From Aramex to Your Doorstep</p>
+        <h2 class="lm__title">Your Shopping Journey Doesn't End at Aramex.</h2>
         <p class="lm__lead">Your Aramex package has arrived. ShipBee brings it the rest of the way, straight to your door.</p>
         <div class="lm__stores"><p><b>8,000+</b> stores, one delivery</p><div class="lm__strip" aria-hidden="true"><div class="lm__track"><span><img src="assets/brand-amazon.webp" alt=""></span><span><img src="assets/brand-nike.webp" alt=""></span><span><img src="assets/brand-apple.webp" alt=""></span><span><img src="assets/brand-zara.webp" alt=""></span><span><img src="assets/brand-samsung.webp" alt=""></span><span><img src="assets/brand-sephora.webp" alt=""></span><span><img src="assets/brand-hm.webp" alt=""></span><span><img src="assets/brand-ikea.webp" alt=""></span><span><img src="assets/brand-adidas.webp" alt=""></span><span><img src="assets/brand-shein.webp" alt=""></span><span><img src="assets/brand-ebay.webp" alt=""></span><span><img src="assets/brand-newbalance.webp" alt=""></span><span><img src="assets/brand-puma.webp" alt=""></span><span><img src="assets/brand-walmart.webp" alt=""></span></div><div class="lm__track"><span><img src="assets/brand-amazon.webp" alt=""></span><span><img src="assets/brand-nike.webp" alt=""></span><span><img src="assets/brand-apple.webp" alt=""></span><span><img src="assets/brand-zara.webp" alt=""></span><span><img src="assets/brand-samsung.webp" alt=""></span><span><img src="assets/brand-sephora.webp" alt=""></span><span><img src="assets/brand-hm.webp" alt=""></span><span><img src="assets/brand-ikea.webp" alt=""></span><span><img src="assets/brand-adidas.webp" alt=""></span><span><img src="assets/brand-shein.webp" alt=""></span><span><img src="assets/brand-ebay.webp" alt=""></span><span><img src="assets/brand-newbalance.webp" alt=""></span><span><img src="assets/brand-puma.webp" alt=""></span><span><img src="assets/brand-walmart.webp" alt=""></span></div></div></div>
         <button class="sb-btn" type="button" data-to-bar>Book My Delivery<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -195,26 +195,26 @@
       <div class="bj__copy">
         <p class="sec-label">Booking Journey</p>
         <h2 class="bj__title">ShipBee Delivery Booking Experience</h2>
-        <ul class="bj__chips" aria-label="Booking steps"><li><button type="button" class="bj__chip is-on" data-step="0" aria-pressed="true"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="bj__tx"><b>Select Warehouse &amp; Destination</b><small>Choose the country, Aramex warehouse, delivery country, date and time.</small></span><span class="bj__step">01</span></button></li><li><button type="button" class="bj__chip" data-step="1" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><span class="bj__tx"><b>Enter Shipment Details</b><small>Add shipment ID and package information.</small></span><span class="bj__step">02</span></button></li><li><button type="button" class="bj__chip" data-step="2" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg></span><span class="bj__tx"><b>Enter Delivery Address</b><small>Provide recipient and complete delivery details.</small></span><span class="bj__step">03</span></button></li><li><button type="button" class="bj__chip" data-step="3" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><span class="bj__tx"><b>Review &amp; Confirm</b><small>Check booking information and confirm.</small></span><span class="bj__step">04</span></button></li><li><button type="button" class="bj__chip" data-step="4" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h3.8l3.2 3.3v3.2h-7"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></svg></span><span class="bj__tx"><b>Track Your Delivery</b><small>Receive booking confirmation and track your shipment through ShipBee.</small></span><span class="bj__step">05</span></button></li></ul>
+        <ul class="bj__chips" aria-label="Booking steps"><li><button type="button" class="bj__chip is-on" data-step="0" aria-pressed="true"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="bj__tx"><b>Select Pickup Point &amp; Destination</b><small>Choose the municipality, Aramex warehouse or service point, delivery area, date and time.</small></span><span class="bj__step">01</span></button></li><li><button type="button" class="bj__chip" data-step="1" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><span class="bj__tx"><b>Enter Shipment Details</b><small>Add shipment ID and package information.</small></span><span class="bj__step">02</span></button></li><li><button type="button" class="bj__chip" data-step="2" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg></span><span class="bj__tx"><b>Enter Delivery Address</b><small>Provide recipient and complete delivery details.</small></span><span class="bj__step">03</span></button></li><li><button type="button" class="bj__chip" data-step="3" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span><span class="bj__tx"><b>Review &amp; Confirm</b><small>Check booking information and confirm.</small></span><span class="bj__step">04</span></button></li><li><button type="button" class="bj__chip" data-step="4" aria-pressed="false"><span class="bj__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h3.8l3.2 3.3v3.2h-7"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></svg></span><span class="bj__tx"><b>Track Your Delivery</b><small>Receive booking confirmation and track your shipment through ShipBee.</small></span><span class="bj__step">05</span></button></li></ul>
         
         <button class="sb-btn" type="button" data-to-bar>Get Started<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div class="bj__stage" aria-hidden="true">
         <div class="bj__frame">
           <div class="bj__top"><img decoding="async" src="assets/logo-dark.svg" alt="" width="84" height="20"><span class="bj__count">Step <b>1</b> of 5</span></div>
-          <div class="bj__panes"><div class="bj__pane is-on" data-step="0"><div class="bf"><small>Destination country</small><div class="bfi"><img decoding="async" src="assets/flags/qa.svg" alt="" class="bfi__flag"><span class="tw">Qatar</span></div></div>
-<div class="bf"><small>Aramex warehouse</small><div class="bfi"><span class="pin pin--a">A</span><span class="tw">Aramex Doha Hub</span></div></div>
+          <div class="bj__panes"><div class="bj__pane is-on" data-step="0"><div class="bf"><small>Municipality</small><div class="bfi"><svg class="bfi__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg><span class="tw">Doha</span></div></div>
+<div class="bf"><small>Warehouse or service point</small><div class="bfi"><span class="pin pin--a">A</span><span class="tw">Aramex Doha Hub</span></div></div>
 <div class="bf"><small>Delivery date &amp; time</small><div class="bfi"><svg class="bfi__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="tw">Thu, 17 Dec, 05:00 PM</span></div></div>
 <span class="bbtn">Find My Delivery</span></div><div class="bj__pane" data-step="1"><div class="bf"><small>Aramex shipment ID</small><div class="bfi"><span class="tw tw--long">4410 2398 7651</span><span class="caret"></span></div></div>
 <div class="bstat"><b>Arrived at Aramex Doha Hub</b><span>Ready for collection</span></div>
 <div class="bqty"><small>Number of packages</small><div class="bqty__c"><i>−</i><span class="bqty__n"><em>1</em><em>2</em></span><i>+</i></div></div>
 <span class="bbtn">Continue to address</span></div><div class="bj__pane" data-step="2"><div class="bmap"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#EEF0EC"/><path d="M0 40H300M0 95H300M80 0V130M200 0V130M140 40V95" stroke="#fff" stroke-width="9"/><path d="M230 0C250 30 280 40 300 42V0Z" fill="#CFE6F3"/><rect x="22" y="58" width="40" height="22" rx="4" fill="#DDE7D5"/><rect x="215" y="102" width="56" height="20" rx="4" fill="#DDE7D5"/></svg><span class="bmap__pin"><span class="pin pin--b">B</span></span><span class="bmap__ring"></span></div>
 <div class="baddr"><b>Mariam Al-Sayed</b><span>Zone 66 · Street 850 · Building 12</span><span>West Bay, Doha, Qatar</span></div>
-<span class="bbtn">Continue to schedule</span></div><div class="bj__pane" data-step="3"><ul class="brev"><li><span>Warehouse</span><b>Aramex Doha Hub</b></li><li><span>Shipment ID</span><b>4410 2398 7651</b></li><li><span>Deliver to</span><b>West Bay, Doha</b></li><li><span>Date &amp; time</span><b>Thu 17 Dec, 05:00 PM</b></li><li class="brev__fee"><span>Delivery fee</span><b>QAR 25</b></li></ul>
+<span class="bbtn">Continue to schedule</span></div><div class="bj__pane" data-step="3"><ul class="brev"><li><span>Pickup point</span><b>Aramex Doha Hub</b></li><li><span>Shipment ID</span><b>4410 2398 7651</b></li><li><span>Deliver to</span><b>West Bay, Doha</b></li><li><span>Date &amp; time</span><b>Thu 17 Dec, 05:00 PM</b></li><li class="brev__fee"><span>Delivery fee</span><b>QAR 25</b></li></ul>
 <span class="bbtn bbtn--confirm"><em>Confirm Delivery Booking</em><em>Booked ✓</em></span></div><div class="bj__pane" data-step="4"><div class="bref"><small>Booking reference</small><b>SB-QA-4OGEEH</b></div>
 <ol class="btl"><li><i></i><span>Booked</span></li><li><i></i><span>Collected from Aramex</span></li><li><i></i><span>Out for delivery</span><em>Arriving 05:00 PM</em></li><li><i></i><span>Delivered</span></li></ol></div></div>
         </div>
-        <span class="bj__fl bj__fl--1 is-on" data-step="0"><img decoding="async" src="assets/flags/qa.svg" alt="" class="bfi__flag"> Qatar</span><span class="bj__fl bj__fl--2 is-on" data-step="0">3 warehouses</span><span class="bj__fl bj__fl--1" data-step="1">Verified ✓</span><span class="bj__fl bj__fl--2" data-step="1">2 packages</span><span class="bj__fl bj__fl--1" data-step="2">📍 Pinned</span><span class="bj__fl bj__fl--2" data-step="2">West Bay</span><span class="bj__fl bj__fl--1" data-step="3">QAR 25</span><span class="bj__fl bj__fl--2" data-step="3">No hidden fees</span><span class="bj__fl bj__fl--1" data-step="4">On its way</span><span class="bj__fl bj__fl--2" data-step="4">Live tracking</span>
+        <span class="bj__fl bj__fl--1 is-on" data-step="0"><img decoding="async" src="assets/flags/qa.svg" alt="" class="bfi__flag"> Qatar</span><span class="bj__fl bj__fl--2 is-on" data-step="0">13 pickup points</span><span class="bj__fl bj__fl--1" data-step="1">Verified ✓</span><span class="bj__fl bj__fl--2" data-step="1">2 packages</span><span class="bj__fl bj__fl--1" data-step="2">📍 Pinned</span><span class="bj__fl bj__fl--2" data-step="2">West Bay</span><span class="bj__fl bj__fl--1" data-step="3">QAR 25</span><span class="bj__fl bj__fl--2" data-step="3">No hidden fees</span><span class="bj__fl bj__fl--1" data-step="4">On its way</span><span class="bj__fl bj__fl--2" data-step="4">Live tracking</span>
       </div>
     </div>
   </section>
@@ -228,7 +228,7 @@
       </div>
       <ul class="wf__grid">
         <li class="wf__card" tabindex="0"><span class="wf__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><div class="wf__row"><h3>Doorstep Delivery</h3><span class="wf__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><p>Get your Aramex shipments delivered directly to your home.</p><div class="wf__demo dm-door"><div class="dm-card"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><div class="dm-tx"><b>Order #A4665</b><i class="dm-bar"><em></em></i></div><span class="dm-ok"></span></div><small class="dm-cap">Arriving at your door</small></div></li>
-        <li class="wf__card" tabindex="0"><span class="wf__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></span><div class="wf__row"><h3>Easy Booking</h3><span class="wf__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><p>Arrange your delivery in just a few simple steps.</p><div class="wf__demo dm-steps"><div class="dm-line"><em></em></div><div class="dm-pts"><span><i></i>Warehouse</span><span><i></i>Address</span><span><i></i>Time</span></div></div></li>
+        <li class="wf__card" tabindex="0"><span class="wf__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></span><div class="wf__row"><h3>Easy Booking</h3><span class="wf__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><p>Arrange your delivery in just a few simple steps.</p><div class="wf__demo dm-steps"><div class="dm-line"><em></em></div><div class="dm-pts"><span><i></i>Pickup point</span><span><i></i>Address</span><span><i></i>Time</span></div></div></li>
         <li class="wf__card" tabindex="0"><span class="wf__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/></svg></span><div class="wf__row"><h3>Convenience</h3><span class="wf__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><p>No need to arrange transportation yourself.</p><div class="wf__demo dm-phone"><div class="dm-ph"><span class="dm-pill"><i></i>Booked</span><span class="dm-l"></span><span class="dm-l dm-l--s"></span></div></div></li>
         <li class="wf__card" tabindex="0"><span class="wf__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div class="wf__row"><h3>Flexible Delivery</h3><span class="wf__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><p>Choose your preferred delivery destination.</p><div class="wf__demo dm-map"><svg viewBox="0 0 220 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H220M0 72H220M60 0V100M150 0V100" stroke="#fff" stroke-width="8"/><path class="dm-route" d="M28 72H60V30H150V58" fill="none" stroke="#FDAC17" stroke-width="2.5" stroke-dasharray="4 4"/></svg><span class="dm-car"></span><span class="dm-pin dm-pin--a"></span><span class="dm-pin dm-pin--b"></span></div></li>
         <li class="wf__card" tabindex="0"><span class="wf__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg></span><div class="wf__row"><h3>Shipment Tracking</h3><span class="wf__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><p>Stay updated on your delivery progress.</p><div class="wf__demo dm-sms"><div class="dm-bub"><span class="dm-dots"><i></i><i></i><i></i></span><span class="dm-msg">Your order is on the way · <u>track</u></span></div></div></li>
@@ -263,13 +263,13 @@
   <section class="cta2" id="deliver">
     <div class="cta2__logos"><img src="assets/logo-dark.svg" alt="ShipBee" height="26"><img src="assets/aramex-logo.webp" alt="Aramex" height="20"></div>
     <h2 class="cta2__title">Your package is waiting. Let's bring it home.</h2>
-    <p class="cta2__sub">Book your ShipBee delivery from the Aramex warehouse in just a few clicks.</p>
+    <p class="cta2__sub">Book your ShipBee delivery from any Aramex warehouse or service point in just a few clicks.</p>
     <p class="cta2__accent">Fast, simple, and hassle-free!</p>
     <button class="sb-btn" type="button" data-to-bar>Bring It Home</button>
   </section>
   <footer class="fx">
     <div class="fx__in">
-      <div class="fx__brand"><img src="assets/logo-footer.svg" alt="ShipBee" height="28"><p>© 2026 ShipBee × Aramex Shop &amp; Ship.<br>Last-mile delivery, straight to your door.</p></div>
+      <div class="fx__brand"><a href="#top" data-home aria-label="ShipBee home"><img src="assets/logo-footer.svg" alt="ShipBee" height="28"></a><p>© 2026 ShipBee × Aramex Shop &amp; Ship.<br>Last-mile delivery, straight to your door.</p></div>
       <ul class="fx__contact">
         <li><span class="fx__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><a href="mailto:info@shipbee.io">Info@Shipbee.Io</a></li>
         <li><span class="fx__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><a href="tel:+97450507461">+974 5050 7461</a></li>
@@ -288,7 +288,7 @@
 <div class="bk" id="booking" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden>
   <div class="bk__in">
     <div class="bk__bar">
-      <img decoding="async" src="assets/logo-footer.svg" width="104" height="25" alt="ShipBee">
+      <a href="#top" class="bk__home" data-close-booking data-home aria-label="ShipBee home"><img decoding="async" src="assets/logo-footer.svg" width="104" height="25" alt="ShipBee"></a>
       <span class="bk__bar-mid">Aramex Shop &amp; Ship · Delivered by ShipBee</span>
       <button class="bk__close" type="button" data-close-booking><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button>
     </div>
@@ -312,10 +312,10 @@
         <!-- STEP 1 -->
         <div class="bk__pane" data-pane="1">
           <section class="bk-card">
-            <h3 class="bk-card__t">Aramex warehouse</h3>
+            <h3 class="bk-card__t">Warehouse or service point</h3>
             <div class="row row--2">
-              <label class="fld"><span class="fld__lb">Destination country</span><span class="inp inp--sel"><select id="f-dest" required><option value="">Select country</option></select></span><small class="fld__err" aria-live="polite"></small></label>
-              <label class="fld"><span class="fld__lb">Aramex warehouse</span><span class="inp inp--sel"><span class="pin pin--a" aria-hidden="true">A</span><select id="f-wh" required><option value="">Select warehouse</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld"><span class="fld__lb">Municipality</span><span class="inp inp--sel"><select id="f-dest" required><option value="">Choose municipality</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld"><span class="fld__lb">Warehouse or service point</span><span class="inp inp--sel"><span class="pin pin--a" aria-hidden="true">A</span><select id="f-wh" required><option value="">Select warehouse</option></select></span><small class="fld__err" aria-live="polite"></small></label>
             </div>
             <div class="whcard" id="f-whcard" hidden></div>
           </section>
@@ -351,8 +351,8 @@
           <section class="bk-card">
             <h3 class="bk-card__t">Delivery address</h3>
             <div class="row row--2">
-              <label class="fld"><span class="fld__lb">Country</span><span class="inp inp--sel"><span class="pin pin--b" aria-hidden="true">B</span><select id="f-country" required><option value="">Select country</option></select></span><small class="fld__err" aria-live="polite"></small></label>
-              <label class="fld"><span class="fld__lb">City</span><span class="inp inp--sel"><select id="f-city" required><option value="">Select city</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld" hidden><span class="fld__lb">Country</span><span class="inp inp--sel"><span class="pin pin--b" aria-hidden="true">B</span><select id="f-country"><option value="">Select country</option></select></span><small class="fld__err" aria-live="polite"></small></label>
+              <label class="fld"><span class="fld__lb">Municipality</span><span class="inp inp--sel"><span class="pin pin--b" aria-hidden="true">B</span><select id="f-city" required><option value="">Select municipality</option></select></span><small class="fld__err" aria-live="polite"></small></label>
             </div>
             <div class="row row--2">
               <label class="fld "><span class="fld__lb">Area / District</span><span class="inp"><input id="f-area" type="text" placeholder="" required></span><small class="fld__err" aria-live="polite"></small></label>
@@ -412,7 +412,7 @@
         <div class="sum">
           <h3 class="sum__t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>Your delivery</h3>
           <div class="sum__route">
-            <div class="sum__stop"><span class="pin pin--a">A</span><div><small>Aramex warehouse</small><b id="s-from">Not selected yet</b></div></div>
+            <div class="sum__stop"><span class="pin pin--a">A</span><div><small>Aramex pickup point</small><b id="s-from">Not selected yet</b></div></div>
             <div class="sum__stop"><span class="pin pin--b">B</span><div><small>Deliver to</small><b id="s-to">Add your address</b></div></div>
           </div>
           <div class="sum__tiles">

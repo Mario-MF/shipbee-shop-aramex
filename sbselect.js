@@ -40,7 +40,7 @@
     const s = { sel, btn, panel, wrap, active: -1, items: [] };
 
     const opts = () => [...sel.options].filter((o) => o.value !== '');
-    const badge = (o) => (o.dataset.code ? `<img class="sbs__flag" src="assets/flags/${esc(o.dataset.code.toLowerCase())}.svg" alt="" width="27" height="18">` : '');
+    const badge = (o) => (o.dataset.code ? `<img class="sbs__flag" src="assets/flags/${esc(o.dataset.code.toLowerCase())}.svg" alt="" width="27" height="18">` : o.dataset.kind === 'sp' ? '<span class="sbs__kind sbs__kind--sp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>' : o.dataset.kind === 'muni' ? '<span class="sbs__kind" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/></svg></span>' : o.dataset.kind === 'wh' ? '<span class="sbs__kind sbs__kind--wh" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7M7 16h10"/></svg></span>' : '');
     const paint = () => {
       const o = sel.selectedOptions[0];
       const has = o && o.value !== '';
@@ -53,7 +53,7 @@
     const renderList = () => {
       const q = sInput.value.trim().toLowerCase();
       s.items = opts().filter((o) => !q || o.text.toLowerCase().includes(q));
-      list.innerHTML = s.items.length ? s.items.map((o, i) => `<li role="option" id="${id}-o${i}" class="sbs__opt${o.disabled ? ' is-dis' : ''}" aria-selected="${o.selected}"${o.disabled ? ' aria-disabled="true"' : ''} data-i="${i}">${badge(o)}<span class="sbs__ot"><b>${esc(o.text)}</b>${o.dataset.sub ? `<small>${esc(subTx(o.dataset.sub))}</small>` : ''}</span><span class="sbs__ck">${CHECK}</span></li>`).join('')
+      list.innerHTML = s.items.length ? s.items.map((o, i) => `${o.dataset.grp && (i === 0 || s.items[i - 1].dataset.grp !== o.dataset.grp) ? `<li class="sbs__grp" role="presentation">${esc(o.dataset.grp)}</li>` : ''}<li role="option" id="${id}-o${i}" class="sbs__opt${o.disabled ? ' is-dis' : ''}" aria-selected="${o.selected}"${o.disabled ? ' aria-disabled="true"' : ''} data-i="${i}">${badge(o)}<span class="sbs__ot"><b>${esc(o.text)}</b>${o.dataset.sub ? `<small>${esc(subTx(o.dataset.sub))}</small>` : ''}</span><span class="sbs__ck">${CHECK}</span></li>`).join('')
         : '<li class="sbs__empty">No matches</li>';
     };
     const setActive = (i, scroll = true) => {
