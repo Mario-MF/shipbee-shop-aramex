@@ -51,6 +51,12 @@
   if (toggle) toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
   document.querySelectorAll('.nav__menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  // Close the mobile menu when tapping anywhere outside it
+  document.addEventListener('pointerdown', (e) => {
+    if (!nav || !nav.classList.contains('is-open')) return;
+    if (nav.contains(e.target)) return;
+    setMenu(false);
+  }, true);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
